@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  front:
+    image: frontend:latest
+    container_name: front-antolin
+    env_file:
+      - .env
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    volumes:
+      - ./project-antolin:/app
+      - /app/node_modules
+
+  backend:
+    image: backend:latest
+    container_name: backend
+    env_file:
+      - .env
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
+    volumes:
+      - ./backend:/app

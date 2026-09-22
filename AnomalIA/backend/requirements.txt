@@ -1,0 +1,10 @@
+numpy
+uvicorn
+fastapi
+pillow
+opencv-python
+tensorflow
+anomalib
+python-multipart
+watchdog
+tqdm

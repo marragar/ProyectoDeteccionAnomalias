@@ -1,0 +1,88 @@
+2026-09-22 19:56:49,917 - INFO - Cargando DenseNet201...
+2026-09-22 19:56:53,297 - INFO - 🏗️ Cargando ResNet50V2...
+2026-09-22 19:56:54,733 - INFO - 🏗️ Cargando ResNet101V2...
+2026-09-22 19:56:56,925 - INFO - 🏗️ Cargando ResNet152V2...
+2026-09-22 19:57:02,012 - INFO - 🏗️ Inicializando ShapeContextAligner...
+2026-09-22 19:57:02,022 - INFO - Pre-calculando descriptores para la máscara de referencia...
+2026-09-22 19:57:02,040 - INFO - ✅ Máscara de referencia lista.
+2026-09-22 19:57:02,040 - INFO - ✅ Shape context aligner preparado.
+2026-09-22 19:57:02,049 - INFO - 🔬 Prediciendo con todos los modelos...
+2026-09-22 19:57:05,567 - INFO - [DenseNet201]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 19:57:06,601 - INFO - [ResNet50V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 19:57:08,449 - INFO - [ResNet101V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 0.994
+2026-09-22 19:57:11,654 - INFO - [ResNet152V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 0.983
+2026-09-22 19:57:11,681 - INFO - 
+--- MÉTRICAS DE ALINEAMIENTO ---
+2026-09-22 19:57:11,682 - INFO -   > Desplazamiento: 4.48 píxeles
+2026-09-22 19:57:11,682 - INFO -   > Rotación: 0.08 grados
+2026-09-22 19:57:11,682 - INFO -   > Factor de Escala: 0.998 (ideal = 1.0)
+2026-09-22 19:57:11,682 - INFO - ---------------------------------
+
+2026-09-22 19:57:11,683 - INFO - [PatchCore] Imagen procesada: (436, 404, 3) → 
+2026-09-22 19:57:12,767 - INFO - [PatchCore] ✅ Heatmap generado
+2026-09-22 19:57:12,767 - INFO - ==================================================
+2026-09-22 19:57:12,767 - INFO - 🔴 ENSEMBLE: ANOMALÍA DETECTADA por al menos un modelo.
+2026-09-22 19:57:12,767 - INFO - ➡️ Resultado ENSEMBLE: Result(name='load_image.png', isAnomaly=True, confidence=1.00)
+2026-09-22 19:57:12,767 - INFO - ==================================================
+2026-09-22 19:57:32,067 - INFO - Cargando DenseNet201...
+2026-09-22 19:57:35,188 - INFO - 🏗️ Cargando ResNet50V2...
+2026-09-22 19:57:36,436 - INFO - 🏗️ Cargando ResNet101V2...
+2026-09-22 19:57:38,289 - INFO - 🏗️ Cargando ResNet152V2...
+2026-09-22 19:57:42,282 - INFO - 🏗️ Inicializando ShapeContextAligner...
+2026-09-22 19:57:42,284 - INFO - Pre-calculando descriptores para la máscara de referencia...
+2026-09-22 19:57:42,299 - INFO - ✅ Máscara de referencia lista.
+2026-09-22 19:57:42,299 - INFO - ✅ Shape context aligner preparado.
+2026-09-22 19:57:42,308 - INFO - 🔬 Prediciendo con todos los modelos...
+2026-09-22 19:57:45,884 - INFO - [DenseNet201]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 19:57:46,895 - INFO - [ResNet50V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 19:57:48,804 - INFO - [ResNet101V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 0.994
+2026-09-22 19:57:52,302 - INFO - [ResNet152V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 0.983
+2026-09-22 19:57:52,325 - INFO - 
+--- MÉTRICAS DE ALINEAMIENTO ---
+2026-09-22 19:57:52,325 - INFO -   > Desplazamiento: 4.48 píxeles
+2026-09-22 19:57:52,325 - INFO -   > Rotación: 0.08 grados
+2026-09-22 19:57:52,325 - INFO -   > Factor de Escala: 0.998 (ideal = 1.0)
+2026-09-22 19:57:52,325 - INFO - ---------------------------------
+
+2026-09-22 19:57:52,326 - INFO - [PatchCore] Imagen procesada: (436, 404, 3) → 
+2026-09-22 19:57:53,041 - INFO - [PatchCore] ✅ Heatmap generado
+2026-09-22 19:57:53,042 - INFO - ==================================================
+2026-09-22 19:57:53,042 - INFO - 🔴 ENSEMBLE: ANOMALÍA DETECTADA por al menos un modelo.
+2026-09-22 19:57:53,042 - INFO - ➡️ Resultado ENSEMBLE: Result(name='load_image.png', isAnomaly=True, confidence=1.00)
+2026-09-22 19:57:53,042 - INFO - ==================================================
+2026-09-22 19:57:54,174 - INFO - 🔬 Prediciendo con todos los modelos...
+2026-09-22 19:57:54,281 - INFO - [DenseNet201]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 19:57:54,364 - INFO - [ResNet50V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 19:57:54,477 - INFO - [ResNet101V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 0.994
+2026-09-22 19:57:54,633 - INFO - [ResNet152V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 0.983
+2026-09-22 19:57:54,659 - INFO - 
+--- MÉTRICAS DE ALINEAMIENTO ---
+2026-09-22 19:57:54,659 - INFO -   > Desplazamiento: 4.48 píxeles
+2026-09-22 19:57:54,659 - INFO -   > Rotación: 0.08 grados
+2026-09-22 19:57:54,659 - INFO -   > Factor de Escala: 0.998 (ideal = 1.0)
+2026-09-22 19:57:54,659 - INFO - ---------------------------------
+
+2026-09-22 19:57:54,659 - INFO - [PatchCore] Imagen procesada: (436, 404, 3) → 
+2026-09-22 19:57:55,358 - INFO - [PatchCore] ✅ Heatmap generado
+2026-09-22 19:57:55,358 - INFO - ==================================================
+2026-09-22 19:57:55,358 - INFO - 🔴 ENSEMBLE: ANOMALÍA DETECTADA por al menos un modelo.
+2026-09-22 19:57:55,358 - INFO - ➡️ Resultado ENSEMBLE: Result(name='load_image.png', isAnomaly=True, confidence=1.00)
+2026-09-22 19:57:55,358 - INFO - ==================================================
+2026-09-22 20:00:21,669 - INFO - 🔬 Prediciendo con todos los modelos...
+2026-09-22 20:00:21,859 - INFO - [DenseNet201]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 20:00:21,946 - INFO - [ResNet50V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 20:00:22,073 - INFO - [ResNet101V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 20:00:22,260 - INFO - [ResNet152V2]    Clase: _temp_used_for_pred.png, Anomaly: True, Confianza: 1.000
+2026-09-22 20:00:22,298 - INFO - 
+--- MÉTRICAS DE ALINEAMIENTO ---
+2026-09-22 20:00:22,298 - INFO -   > Desplazamiento: 3.63 píxeles
+2026-09-22 20:00:22,298 - INFO -   > Rotación: 0.33 grados
+2026-09-22 20:00:22,298 - INFO -   > Factor de Escala: 1.000 (ideal = 1.0)
+2026-09-22 20:00:22,298 - INFO - ---------------------------------
+
+2026-09-22 20:00:22,299 - INFO - [PatchCore] Imagen procesada: (436, 404, 3) → 
+2026-09-22 20:00:23,240 - INFO - [PatchCore] ✅ Heatmap generado
+2026-09-22 20:00:23,241 - INFO - ==================================================
+2026-09-22 20:00:23,241 - INFO - 🔴 ENSEMBLE: ANOMALÍA DETECTADA por al menos un modelo.
+2026-09-22 20:00:23,241 - INFO - ➡️ Resultado ENSEMBLE: Result(name='anomaly2.png', isAnomaly=True, confidence=1.00)
+2026-09-22 20:00:23,241 - INFO - ==================================================

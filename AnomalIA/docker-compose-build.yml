@@ -1,0 +1,29 @@
+services:
+  front:
+    build:
+      context: ./project-antolin
+      dockerfile: ./Dockerfile
+    container_name: front-antolin
+    # Carga el .env de la raíz
+    env_file:
+      - .env
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    volumes:
+      - ./project-antolin:/app
+      - /app/node_modules
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ./Dockerfile
+    container_name: backend
+    # Carga el .env de la raíz
+    env_file:
+      - .env
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
+    volumes:
+      - ./backend:/app
+      - ./watched_images:/app/watched_images
+      - ./logs:/app/logs
