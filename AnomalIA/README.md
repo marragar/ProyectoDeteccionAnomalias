@@ -2,7 +2,7 @@
 
 Sistema de inspección visual que recibe imágenes de piezas industriales y determina si son **normales** o **anómalas**, devolviendo un nivel de confianza y un **mapa de calor** que señala la zona sospechosa de la pieza.
 
-Proyecto desarrollado en grupo para la asignatura de Dirección de Proyectos (Grupo 1), en colaboración con Antolin.
+Proyecto desarrollado en grupo para la asignatura de Dirección de Proyectos (Grupo 1), en colaboración con Antolin. **Ganador del reto Antolin-FACYL 2025.**
 
 ---
 

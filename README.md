@@ -1,5 +1,7 @@
 # AnomalIA: detección de anomalías en piezas industriales
 
+**Proyecto ganador del reto Antolin-FACYL 2025 en la Universidad de León.**
+
 Sistema de inspección visual que decide si una pieza es **normal** o **anómala** y señala la zona sospechosa con un **mapa de calor**.
 
 **[Probar la demo](https://marragar.github.io/ProyectoDeteccionAnomalias/)**: la red neuronal se ejecuta en tu navegador.
@@ -10,7 +12,7 @@ Sistema de inspección visual que decide si una pieza es **normal** o **anómala
 
 ## Resultado
 
-El proyecto nació en un [reto de Antolin y el clúster FACYL](https://www.unileon.es/noticias/estudiantes-de-ingenieria-informatica-de-la-ule-se-dan-respuesta-a-un-reto-real-de-la) para estudiantes de la Universidad de León (diciembre de 2025). El día de la prueba, cada proyecto tuvo que clasificar **10 imágenes nuevas**, y **el nuestro fue el único que acertó las 10**.
+El proyecto ganó el [reto de Antolin y el clúster FACYL](https://www.unileon.es/noticias/estudiantes-de-ingenieria-informatica-de-la-ule-se-dan-respuesta-a-un-reto-real-de-la) para estudiantes de la Universidad de León (diciembre de 2025). El día de la prueba, cada proyecto tuvo que clasificar **10 imágenes nuevas**, y **el nuestro fue el único que acertó las 10**.
 
 Para entrenar solo había **400 imágenes originales**; el conjunto se amplió con técnicas de aumento de datos.
 
