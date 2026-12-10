@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AnomalIA: inspección visual de piezas</title>
+<meta name="description" content="Demo de detección de anomalías en piezas industriales. La red neuronal se ejecuta en tu navegador.">
+<meta property="og:title" content="AnomalIA: inspección visual de piezas">
+<meta property="og:description" content="Una red neuronal busca defectos en una pieza industrial, directamente en tu navegador.">
+<style>
+:root{--bg:#fff;--ink:#14201c;--soft:#5a6963;--line:#cfd9d4;--panel:#e9f0ec;--deep:#073b33;--ok:#0a7a4b;--bad:#c8321b;--focus:#1c62d1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}
+h2{font-size:clamp(23px,2.6vw,31px)}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+.top{background:var(--deep);color:#fff;padding-block:28px 30px}
+.top .wrap{display:grid;gap:10px}
+.top p{color:#d3e4dc}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding-block:30px 48px;align-items:start}
+.view{position:relative;background:var(--panel);border:1px solid var(--line);aspect-ratio:464/496;display:grid;place-items:center;overflow:hidden}
+.view img{width:100%;height:100%;object-fit:contain;display:block}
+.tabs{display:flex;gap:8px;margin-top:10px}
+button,.file{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:4px}
+button:hover:not(:disabled),.file:hover{background:var(--panel)}
+button:disabled{cursor:not-allowed;color:var(--soft);border-color:var(--line)}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button.main{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:600;width:100%;font-size:17px}
+button.main:hover:not(:disabled){background:#0d5448}
+button.main:disabled{background:var(--panel);color:var(--soft)}
+:focus-visible,.file:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.side{display:grid;gap:18px}
+.samples{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.samples button{padding:0;min-height:0;aspect-ratio:1;overflow:hidden;border-color:var(--line)}
+.samples img{width:100%;height:100%;object-fit:cover}
+.samples button[aria-pressed=true]{outline:3px solid var(--deep);outline-offset:1px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.result{border-top:3px solid var(--ink);padding-top:14px;min-height:148px}
+.result strong{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.result.ok{border-color:var(--ok)}.result.ok strong{color:var(--ok)}
+.result.bad{border-color:var(--bad)}.result.bad strong{color:var(--bad)}
+.note{color:var(--soft);font-size:14.5px}
+progress{width:100%;height:10px;accent-color:var(--deep)}
+.band{background:var(--panel);padding-block:44px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+.plain{padding-block:44px;display:grid;gap:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:760px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft);font-size:14.5px}
+@media(max-width:700px){.tool,.cols{grid-template-columns:minmax(0,1fr)}.tool{padding-top:18px}.view{max-height:62vh;width:100%}th,td{padding-right:8px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>¿Esta pieza tiene un defecto?</h1>
+  <p>AnomalIA es un sistema de inspección visual de piezas industriales. Elige una y la red neuronal la analiza en tu propio navegador, sin enviar la imagen a ningún servidor.</p>
+</div></header>
+
+<main>
+<section class="wrap tool" aria-label="Demo">
+  <div>
+    <div class="view"><img id="pic" src="piezas/anomaly38.png" alt="Pieza seleccionada"></div>
+    <div class="tabs">
+      <button id="tPic" aria-pressed="true">Pieza</button>
+      <button id="tMap" aria-pressed="false" disabled>Mapa de calor</button>
+    </div>
+  </div>
+  <div class="side">
+    <div>
+      <h3>Piezas de ejemplo</h3>
+      <div class="samples" id="samples"></div>
+    </div>
+    <button class="main" id="run">Analizar pieza</button>
+    <progress id="bar" max="1" value="0" hidden aria-label="Descarga del modelo"></progress>
+    <div class="result" id="res" aria-live="polite"><strong>Sin analizar</strong><p id="msg">La primera vez se descargan unos 23 MB: el modelo y el motor que lo ejecuta.</p></div>
+    <div>
+      <label class="file">Usar otra imagen<input type="file" id="file" accept="image/*"></label>
+      <p class="note" style="margin-top:8px">La red solo conoce este modelo de pieza. Con cualquier otra foto, el resultado no significa nada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Cómo funciona el sistema completo</h2>
+  <div class="cols">
+    <div><h3>Cuatro redes deciden</h3><p>DenseNet201, ResNet50V2, ResNet101V2 y ResNet152V2 analizan la pieza. Si una sola ve un defecto, la pieza se marca como anómala.</p></div>
+    <div><h3>La pieza se alinea</h3><p>Se compara su contorno con una máscara de referencia (Shape Context) y se corrigen desplazamiento, giro y escala.</p></div>
+    <div><h3>PatchCore señala dónde</h3><p>Entrenado solo con piezas buenas, mide cuánto se aleja cada zona de lo normal y genera el mapa de calor.</p></div>
+  </div>
+</div></section>
+
+<section class="wrap plain">
+  <h2>Alinear la pieza cambia el resultado de PatchCore</h2>
+  <p>Puntuación de anomalía de PatchCore en las seis piezas de ejemplo, de 0 a 1. Sin alinear ni recortar, todas parecen defectuosas.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Pieza</th><th>Sin alinear</th><th>Alineada</th></tr></thead>
+    <tbody>
+      <tr><td>Anómala 17</td><td>1,00</td><td>0,77</td></tr>
+      <tr><td>Anómala 2</td><td>1,00</td><td>1,00</td></tr>
+      <tr><td>Anómala 38</td><td>1,00</td><td>1,00</td></tr>
+      <tr><td>Normal 1</td><td>1,00</td><td>0,39</td></tr>
+      <tr><td>Normal 18</td><td>1,00</td><td>0,34</td></tr>
+      <tr><td>Normal 2</td><td>1,00</td><td>0,35</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Qué hay de real en esta demo</h2>
+  <div class="cols">
+    <div><h3>En directo</h3><p>El veredicto lo calcula DenseNet201, comprimida de 81 a 20 MB. En estas seis piezas decide lo mismo que la original.</p></div>
+    <div><h3>Calculado antes</h3><p>Los mapas de calor salen del PatchCore original, que ocupa 253 MB. Por eso solo existen para las piezas de ejemplo.</p></div>
+    <div><h3>Resultados del proyecto</h3><p>Cada clasificador acertó las 1.000 imágenes de test, todas del mismo modelo de pieza. No es una garantía con otras piezas u otra cámara.</p></div>
+  </div>
+</div></section>
+
+<section class="wrap plain">
+  <h2>Quién lo hizo</h2>
+  <p>Proyecto en grupo de la asignatura de Dirección de Proyectos (Universidad de León), en colaboración con Antolin. Marco Ramos García se encargó de los modelos: entrenamiento, alineación de las piezas y combinación de las predicciones. El resto del grupo desarrolló la API, la aplicación web y el despliegue.</p>
+  <p><a href="https://github.com/marragar/ProyectoDeteccionAnomalias">Ver el código en GitHub</a></p>
+</section>
+</main>
+<footer><div class="wrap">Todos los derechos reservados. Código, modelos e imágenes no se pueden reutilizar sin permiso. Motor de ejecución: LiteRT.js, de Google (Apache 2.0).</div></footer>
+
+<script type="module">
+import {loadLiteRt, loadAndCompile, Tensor} from './runtime/litert.js';
+import {preprocess} from './preprocesado.js';
+const $ = id => document.getElementById(id);
+const SAMPLES = ['anomaly38','normal1','anomaly2','normal18','anomaly17','normal2'];
+const BYTES = 19.6e6;
+let cur = {name: SAMPLES[0], src: `piezas/${SAMPLES[0]}.png`}, model, busy = false;
+
+$('samples').innerHTML = SAMPLES.map((n, i) => `<button data-n="${n}" aria-pressed="${!i}" aria-label="Pieza de ejemplo ${i + 1}"><img src="piezas/${n}.png" alt=""></button>`).join('');
+
+function show(map) {
+  $('pic').src = map ? `piezas/${cur.name}-mapa.webp` : cur.src;
+  $('pic').alt = map ? 'Mapa de calor: en rojo, la zona sospechosa' : 'Pieza seleccionada';
+  $('tPic').setAttribute('aria-pressed', !map); $('tMap').setAttribute('aria-pressed', map);
+}
+function result(cls, title, text) { $('res').className = 'result ' + cls; $('res').firstElementChild.textContent = title; $('msg').textContent = text; }
+function select(next) {
+  if (cur.name === null) URL.revokeObjectURL(cur.src);
+  cur = next; $('tMap').disabled = true; show(false);
+  document.querySelectorAll('#samples button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === cur.name));
+  result('', 'Sin analizar', model ? 'Pulsa «Analizar pieza».' : 'La primera vez se descargan unos 23 MB: el modelo y el motor que lo ejecuta.');
+}
+async function getModel() {
+  if (model) return model;
+  $('bar').hidden = false;
+  try {
+    const r = await fetch('modelo/densenet201-int8.tflite');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const parts = [], rd = r.body.getReader(); let n = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; $('bar').value = Math.min(1, n / BYTES); result('', 'Descargando…', `${(n / 1e6).toFixed(0)} de 20 MB del modelo`); }
+    const buf = new Uint8Array(n); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    result('', 'Preparando…', 'Arrancando el motor de ejecución.');
+    await loadLiteRt(new URL('./runtime/', location.href).href);
+    return model = await loadAndCompile(buf, {accelerator: 'wasm'});
+  } finally { $('bar').hidden = true; }
+}
+async function pixels(src) {
+  const im = new Image(); im.src = src; await im.decode();
+  const c = document.createElement('canvas'), k = Math.min(1, 2000 / Math.max(im.naturalWidth, im.naturalHeight));
+  c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+  const g = c.getContext('2d', {willReadFrequently: true}); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  return preprocess(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+}
+$('run').onclick = async () => {
+  if (busy) return; busy = true; $('run').disabled = true;
+  const piece = cur;
+  try {
+    const x = await pixels(piece.src), m = await getModel();
+    const t = performance.now(), inp = new Tensor(x, [1, 224, 224, 3]), out = await m.run(inp);
+    const o = Array.isArray(out) ? out[0] : Object.values(out)[0], p = o.toTypedArray()[0], ms = Math.round(performance.now() - t);
+    inp.delete(); o.delete();
+    if (piece !== cur) return;
+    const bad = p > 0.5, conf = Math.min(99.9, (bad ? p : 1 - p) * 100).toLocaleString('es-ES', {maximumFractionDigits: 1});
+    const extra = piece.name === null ? '' : bad ? ' El mapa de calor muestra dónde.' : ' En las piezas normales no hay mapa: siempre colorea algo, aunque no haya defecto.';
+    result(bad ? 'bad' : 'ok', bad ? 'Anómala' : 'Normal', `Confianza del ${conf} %, en ${ms} ms.${extra}`);
+    if (bad && piece.name) { $('tMap').disabled = false; show(true); }
+  } catch (e) { console.error(e); result('', 'No se ha podido analizar', 'Comprueba que el archivo es una imagen y tu conexión, y vuelve a intentarlo.'); }
+  finally { busy = false; $('run').disabled = false; }
+};
+$('samples').onclick = e => { const b = e.target.closest('button'); if (b) select({name: b.dataset.n, src: `piezas/${b.dataset.n}.png`}); };
+$('file').onchange = e => { const f = e.target.files[0]; if (f) select({name: null, src: URL.createObjectURL(f)}); e.target.value = ''; };
+$('tPic').onclick = () => show(false); $('tMap').onclick = () => show(true);
+</script>
+</body></html>

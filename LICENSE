@@ -1,0 +1,29 @@
+TODOS LOS DERECHOS RESERVADOS
+
+Copyright (c) 2025-2026 Marco Ramos García y el resto de autores del proyecto
+AnomalIA, cada uno sobre su parte. Las imágenes de las piezas pertenecen a sus
+respectivos titulares.
+
+Este repositorio se publica únicamente para su consulta, como muestra de
+trabajo. No se concede ninguna licencia sobre su contenido: código, modelos y
+pesos entrenados, imágenes, mapas de calor y documentación.
+
+Sin autorización previa y por escrito de los titulares NO está permitido:
+
+  1. Copiar, modificar, distribuir o volver a publicar el contenido, en todo o
+     en parte.
+  2. Usarlo con fines comerciales, profesionales, académicos o de producción.
+  3. Usar los modelos o las imágenes para entrenar, ajustar, destilar o evaluar
+     otros modelos, ni extraer los pesos.
+  4. Crear obras derivadas.
+
+Se permite ver el repositorio y usar la demo web publicada por sus autores.
+Esto no limita los derechos que los Términos de Servicio de GitHub reconocen a
+sus usuarios ni los que la ley no permite excluir.
+
+EL CONTENIDO SE OFRECE "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO. Los autores no
+responden de los daños derivados de su uso.
+
+Los componentes de terceros conservan su propia licencia. En particular,
+docs/runtime/ contiene LiteRT.js, de Google (Apache 2.0, ver
+docs/runtime/LICENSE).
