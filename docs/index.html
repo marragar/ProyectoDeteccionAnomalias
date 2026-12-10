@@ -82,6 +82,9 @@ section{padding:clamp(52px,7vw,104px) max(20px,6vw)}
 .how{display:grid;gap:44px}
 .q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 48px;padding-top:26px;border-top:2px solid var(--ink)}
 .q div{display:grid;gap:14px}
+.contest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 56px;align-items:center}
+.contest h2{font-size:clamp(40px,5.4vw,80px)}
+.contest div{display:grid;gap:16px}
 .truth{padding-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:26px 48px}
 .truth dl{display:grid;gap:24px}
 .truth dt{font-weight:640}
@@ -97,7 +100,7 @@ footer p{max-width:90ch}
   .own .frame{height:100%;top:0}
   .desk{padding:20px 20px 40px;gap:18px}
   #res{min-height:120px}
-  .q,.truth,.who{grid-template-columns:minmax(0,1fr)}
+  .q,.truth,.who,.contest{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:minmax(0,1fr);gap:4px}
   .strip{margin-inline:12px}
   .scale{margin:-28px 12px 0}
@@ -128,6 +131,15 @@ footer p{max-width:90ch}
   </div>
 </div>
 
+<section class="contest">
+  <h2>Diez piezas nuevas, diez aciertos</h2>
+  <div>
+    <p>AnomalIA nació en un reto de Antolin y el clúster FACYL para estudiantes de la Universidad de León. El día de la prueba, cada proyecto se enfrentó a diez imágenes que no había visto nunca. El nuestro fue el único que acertó las diez.</p>
+    <p>Para entrenar solo había 400 imágenes originales. El resto se generó con técnicas de aumento de datos.</p>
+    <p><a href="https://www.unileon.es/noticias/estudiantes-de-ingenieria-informatica-de-la-ule-se-dan-respuesta-a-un-reto-real-de-la">Leer la noticia del reto en la web de la ULE</a></p>
+  </div>
+</section>
+
 <section class="finding">
   <div class="intro">
     <h2>Sin alinear, hasta las piezas buenas parecían defectuosas</h2>
@@ -143,7 +155,7 @@ footer p{max-width:90ch}
   <h2>El sistema completo responde a dos preguntas</h2>
   <div class="q"><h3>¿Tiene un defecto?</h3><div>
     <p>Cuatro redes analizan la foto: DenseNet201, ResNet50V2, ResNet101V2 y ResNet152V2. Si una sola ve un defecto, la pieza se marca como anómala: es preferible revisar una buena que dejar pasar una mala.</p>
-    <p>Cada red acertó las 1.000 imágenes de test, todas del mismo modelo de pieza. No garantiza lo mismo con otra pieza u otra cámara.</p>
+    <p>Cada red acertó también las 1.000 imágenes de test, que incluyen imágenes generadas a partir de las originales. Por eso la prueba que más cuenta es la de las diez piezas nuevas.</p>
   </div></div>
   <div class="q"><h3>¿Dónde está?</h3><div>
     <p>El contorno se compara con una máscara de referencia para corregir desplazamiento, giro y escala. Después, PatchCore, entrenado solo con piezas buenas, colorea cada zona según lo rara que le resulta.</p>

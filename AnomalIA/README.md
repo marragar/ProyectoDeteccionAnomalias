@@ -73,7 +73,9 @@ Los cuatro modelos alcanzaron un **100 % de acierto en los conjuntos de validaci
 | ResNet101V2 | 61 | 15.7 min | 1.00 | 1.00 | 0.0055 |
 | ResNet152V2 | 56 | 20.5 min | 1.00 | 1.00 | 0.0061 |
 
-Además, en la prueba final con **imágenes nuevas aportadas por la empresa**, que no se usaron en el entrenamiento, el sistema **clasificó correctamente el 100 %**.
+El conjunto original tenía **400 imágenes** y se amplió con técnicas de **aumento de datos**, así que las 1000 de test incluyen imágenes generadas y sus métricas pueden ser optimistas.
+
+El resultado más significativo es el de la prueba final del reto: **10 imágenes nuevas aportadas por la empresa**, que no se usaron en el entrenamiento. El sistema **acertó las 10**, y fue el único de los proyectos presentados que lo consiguió.
 
 > **Dataset:** las imágenes de entrenamiento son propiedad de Antolin y el dataset es **privado**, por lo que no se incluye en el repositorio. Las imágenes de [`imagenes_ejemplo/`](imagenes_ejemplo/) son una pequeña muestra para probar el sistema.
 

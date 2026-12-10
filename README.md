@@ -8,6 +8,12 @@ Sistema de inspección visual que decide si una pieza es **normal** o **anómala
 |---|---|
 | <img src="docs/piezas/anomaly38.png" width="300" alt="Pieza con un defecto"> | <img src="docs/piezas/anomaly38-mapa.webp" width="300" alt="Mapa de calor con el defecto en rojo"> |
 
+## Resultado
+
+El proyecto nació en un [reto de Antolin y el clúster FACYL](https://www.unileon.es/noticias/estudiantes-de-ingenieria-informatica-de-la-ule-se-dan-respuesta-a-un-reto-real-de-la) para estudiantes de la Universidad de León (diciembre de 2025). El día de la prueba, cada proyecto tuvo que clasificar **10 imágenes nuevas**, y **el nuestro fue el único que acertó las 10**.
+
+Para entrenar solo había **400 imágenes originales**; el conjunto se amplió con técnicas de aumento de datos.
+
 ## Cómo funciona
 
 1. **Cuatro clasificadores** (DenseNet201, ResNet50V2, ResNet101V2 y ResNet152V2) deciden si la pieza es anómala. Basta con que uno vea un defecto.
